@@ -1,9 +1,9 @@
 ---
-name: math-modeling-plot-skill
+name: math-model-plot-skill
 description: 数学建模竞赛专用画图 skill。面向 Python + matplotlib/scipy/numpy/openpyxl 的数模出图流程，覆盖数模画图、作图、出图、绘图、可视化、plot、figure、图例、图注、字体、WSL、虚拟环境、Excel 画图等场景；要求先检查 .venv、确认数据来源、检查字体并在 WSL 下优先使用 Windows 字体目录，统一使用 SimSun/Times New Roman、LaTeX 原始字符串公式、连字符命名和按源文件同目录输出。触发词：数模画图、竞赛出图、matplotlib、可视化、图表、绘图规范、q1-xxx-xx、openpyxl、Excel 画图。
 ---
 
-# math-modeling-plot-skill
+# math-model-plot-skill
 
 这是一个面向数学建模竞赛的独立画图 skill。
 
@@ -165,3 +165,9 @@ mpl.rcParams.update({
 | 散点 | `plt.scatter` |
 | 几何图 | `patches` / `plt.Rectangle` |
 | 三维图 | `mpl_toolkits.mplot3d` |
+
+## 九、与旧 skill 的关系
+
+- 旧的 `viz-standard` 仍然保留，适合通用图表风格。
+- 这个 skill 更偏“数模项目落地”，重点是环境检查、字体检查、数据来源、文件命名和输出目录。
+- 如果两者都适用，优先按当前项目里更严格的约束执行。

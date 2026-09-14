@@ -23,15 +23,15 @@
 math-model-plot-skill/
 ├── README.md
 ├── claude/
-│   └── math-modeling-plot-skill/
+│   └── math-model-plot-skill/
 │       └── SKILL.md
 └── codex/
-    └── math-modeling-plot-skill/
+    └── math-model-plot-skill/
         └── SKILL.md
 ```
 
-- [Claude 版本](claude/math-modeling-plot-skill/SKILL.md)
-- [Codex 版本](codex/math-modeling-plot-skill/SKILL.md)
+- [Claude 版本](claude/math-model-plot-skill/SKILL.md)
+- [Codex 版本](codex/math-model-plot-skill/SKILL.md)
 
 两个版本独立维护。Codex 版本保留了与旧版 `viz-standard` skill 配合使用的说明。
 
@@ -52,20 +52,20 @@ python -m pip install numpy scipy matplotlib openpyxl
 ```bash
 git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
 mkdir -p ~/.claude/skills
-cp -R math-model-plot-skill/claude/math-modeling-plot-skill ~/.claude/skills/
+cp -R math-model-plot-skill/claude/math-model-plot-skill ~/.claude/skills/
 ```
 
 安装后的文件应位于：
 
 ```text
-~/.claude/skills/math-modeling-plot-skill/SKILL.md
+~/.claude/skills/math-model-plot-skill/SKILL.md
 ```
 
 仅在当前项目使用时，也可以复制到项目目录：
 
 ```bash
 mkdir -p .claude/skills
-cp -R math-model-plot-skill/claude/math-modeling-plot-skill .claude/skills/
+cp -R math-model-plot-skill/claude/math-model-plot-skill .claude/skills/
 ```
 
 ### Windows PowerShell
@@ -73,7 +73,7 @@ cp -R math-model-plot-skill/claude/math-modeling-plot-skill .claude/skills/
 ```powershell
 git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force ".\math-model-plot-skill\claude\math-modeling-plot-skill" "$env:USERPROFILE\.claude\skills\math-modeling-plot-skill"
+Copy-Item -Recurse -Force ".\math-model-plot-skill\claude\math-model-plot-skill" "$env:USERPROFILE\.claude\skills\math-model-plot-skill"
 ```
 
 安装完成后，重启 Claude Code 或开启一个新会话，使其重新发现 Skill。
@@ -85,20 +85,20 @@ Copy-Item -Recurse -Force ".\math-model-plot-skill\claude\math-modeling-plot-ski
 ```bash
 git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
 mkdir -p ~/.codex/skills
-cp -R math-model-plot-skill/codex/math-modeling-plot-skill ~/.codex/skills/
+cp -R math-model-plot-skill/codex/math-model-plot-skill ~/.codex/skills/
 ```
 
 安装后的文件应位于：
 
 ```text
-~/.codex/skills/math-modeling-plot-skill/SKILL.md
+~/.codex/skills/math-model-plot-skill/SKILL.md
 ```
 
 也可以使用跨工具共享目录：
 
 ```bash
 mkdir -p ~/.agents/skills
-cp -R math-model-plot-skill/codex/math-modeling-plot-skill ~/.agents/skills/
+cp -R math-model-plot-skill/codex/math-model-plot-skill ~/.agents/skills/
 ```
 
 ### Windows PowerShell
@@ -106,7 +106,7 @@ cp -R math-model-plot-skill/codex/math-modeling-plot-skill ~/.agents/skills/
 ```powershell
 git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
-Copy-Item -Recurse -Force ".\math-model-plot-skill\codex\math-modeling-plot-skill" "$env:USERPROFILE\.codex\skills\math-modeling-plot-skill"
+Copy-Item -Recurse -Force ".\math-model-plot-skill\codex\math-model-plot-skill" "$env:USERPROFILE\.codex\skills\math-model-plot-skill"
 ```
 
 安装完成后，重启 Codex 或开启一个新任务，使其重新加载 Skill。
@@ -116,7 +116,7 @@ Copy-Item -Recurse -Force ".\math-model-plot-skill\codex\math-modeling-plot-skil
 安装后直接用自然语言提出数模绘图任务，无须手动运行 `SKILL.md`。例如：
 
 ```text
-请使用 math-modeling-plot-skill，根据 q1.py 的模型结果绘制轨迹图，同时输出 PDF 和 300 dpi PNG。
+请使用 math-model-plot-skill，根据 q1.py 的模型结果绘制轨迹图，同时输出 PDF 和 300 dpi PNG。
 ```
 
 ```text
