@@ -1,153 +1,61 @@
 # Math Modeling Plot Skill
 
-面向数学建模竞赛的专业绘图 Skill，适用于 Claude Code 和 Codex。
+用于数学建模竞赛和科研论文的 Python 绘图技能。仓库根目录的 [SKILL.md](SKILL.md) 是唯一技能源文件，遵循 [Agent Skills 开放标准](https://agentskills.io/specification)。
 
-它为 Python 数模出图提供统一约束，包括虚拟环境检查、数据来源追溯、中英文字体配置、LaTeX 公式、坐标轴与图例规范，以及 PDF/PNG 双格式输出。
+技能覆盖模型输出、CSV 和 Excel 的数据追溯，中英文字体回退，MathText 数学标注，以及 PDF 和高分辨率 PNG 的导出与检查。绘图时复用项目的 Python 环境，按任务检查 Matplotlib、NumPy、SciPy、openpyxl 等依赖。
 
-## 功能特点
+## 安装
 
-- 开始绘图前检查 `.venv` 和 Python 绘图库依赖
-- 追溯模型代码、Excel、CSV 等数据来源
-- 中文优先使用宋体，英文优先使用 Times New Roman
-- 在 WSL 中优先加载 Windows 字体目录
-- 数学公式和符号使用 LaTeX 原始字符串
-- 坐标轴标明单位，几何图保持正确比例
-- 图例尽量避免遮挡主体数据
-- 优先输出 PDF，同时输出不低于 300 dpi 的 PNG
-- 文件名统一使用连字符，例如 `q1-trajectory-result.png`
-- 图片默认保存到绘图源文件或脚本所在目录
+### 让 AI 安装
 
-## 仓库结构
+把下面这句话发给有终端或文件写入能力的 AI 助手。
 
-```text
-math-model-plot-skill/
-├── README.md
-├── claude/
-│   └── math-model-plot-skill/
-│       └── SKILL.md
-└── codex/
-    └── math-model-plot-skill/
-        └── SKILL.md
-```
+> 请从 https://github.com/KAI-SHUNG/math-model-plot-skill 读取 README，按当前宿主支持的方式把仓库根目录的 `SKILL.md` 安装到当前项目，并检查宿主能否发现 `math-model-plot-skill`。
 
-- [Claude 版本](claude/math-model-plot-skill/SKILL.md)
-- [Codex 版本](codex/math-model-plot-skill/SKILL.md)
+### 命令行安装
 
-两个版本独立维护。Codex 版本保留了与旧版 `viz-standard` skill 配合使用的说明。
-
-## 环境依赖
-
-Skill 本身不安装 Python 包。执行绘图任务时，项目环境通常需要：
+使用 [Vercel Skills CLI](https://github.com/vercel-labs/skills)，需要 Node.js 22.20 或更高版本。CLI 根据目标宿主选择安装目录，支持 Claude Code、Codex、Gemini CLI、OpenCode、Cursor 和 GitHub Copilot 等。
 
 ```bash
-python -m pip install numpy scipy matplotlib openpyxl
+# 查看仓库可用技能
+npx skills add KAI-SHUNG/math-model-plot-skill --list
+
+# 安装到当前项目
+npx skills add KAI-SHUNG/math-model-plot-skill
+
+# 全局安装到指定宿主
+npx skills add KAI-SHUNG/math-model-plot-skill -g -a claude-code -a codex -a gemini-cli
+
+# 全局安装到 CLI 支持的所有宿主
+npx skills add KAI-SHUNG/math-model-plot-skill -g --all
 ```
 
-建议在项目自己的 `.venv` 中安装依赖。实际任务不使用 Excel 时，可以不安装 `openpyxl`。
+也可在本地克隆目录中运行 `npx skills add . --list` 检查当前版本，或从目标项目运行 `npx skills add <本地克隆路径>` 安装。已通过 CLI 安装的技能可用 `npx skills check` 检查更新，用 `npx skills update math-model-plot-skill` 更新。
 
-## Claude Code 安装
+### 手动加载
 
-### Linux、macOS 或 WSL
+- 支持 Agent Skills 的宿主可手动安装。查阅宿主文档，把根目录的 `SKILL.md` 复制到其技能搜索目录下的 `math-model-plot-skill/` 文件夹，然后开启新会话。
+- 自研 Agent 或需要显式加载的宿主，可以读取完整的 `SKILL.md`，并在绘图任务开始前把它作为技能指令传给模型。
 
-```bash
-git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
-mkdir -p ~/.claude/skills
-cp -R math-model-plot-skill/claude/math-model-plot-skill ~/.claude/skills/
-```
+宿主决定技能的发现和触发方式。生成图像需要可用的 Python 和文件访问能力。仅能生成文本的宿主也可以按技能提供绘图脚本。
 
-安装后的文件应位于：
+## 使用
 
-```text
-~/.claude/skills/math-model-plot-skill/SKILL.md
-```
+开启新会话后，可在请求中明确指定技能名。支持按描述匹配的宿主也可能自动加载该技能。
 
-仅在当前项目使用时，也可以复制到项目目录：
+> 请使用 math-model-plot-skill，读取 data.xlsx 的 Results 工作表，绘制参数敏感性热力图，标明坐标单位，并输出 PDF 和 300 dpi PNG。
 
-```bash
-mkdir -p .claude/skills
-cp -R math-model-plot-skill/claude/math-model-plot-skill .claude/skills/
-```
+## 绘图示例
 
-### Windows PowerShell
+**LaTeX 风格的数学排版贯穿整组示例**，涵盖标题、轴标签、图例和阈值标注中的公式、变量、希腊字母与上下标。截面平均含水率与归一化径向剖面两图由本技能重绘，公式使用 Matplotlib MathText 的 STIX 字体。测线偏角扫描图中的 $\alpha=1.5^\circ$、$\beta$、$L_{\mathrm{total}}$ 与 $\eta_{\max}>20\%$ 使用 MathText 的 Computer Modern 字体。点击图片可查看原图。
 
-```powershell
-git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force ".\math-model-plot-skill\claude\math-model-plot-skill" "$env:USERPROFILE\.claude\skills\math-model-plot-skill"
-```
-
-安装完成后，重启 Claude Code 或开启一个新会话，使其重新发现 Skill。
-
-## Codex 安装
-
-### Linux、macOS 或 WSL
-
-```bash
-git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
-mkdir -p ~/.codex/skills
-cp -R math-model-plot-skill/codex/math-model-plot-skill ~/.codex/skills/
-```
-
-安装后的文件应位于：
-
-```text
-~/.codex/skills/math-model-plot-skill/SKILL.md
-```
-
-也可以使用跨工具共享目录：
-
-```bash
-mkdir -p ~/.agents/skills
-cp -R math-model-plot-skill/codex/math-model-plot-skill ~/.agents/skills/
-```
-
-### Windows PowerShell
-
-```powershell
-git clone https://github.com/KAI-SHUNG/math-model-plot-skill.git
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
-Copy-Item -Recurse -Force ".\math-model-plot-skill\codex\math-model-plot-skill" "$env:USERPROFILE\.codex\skills\math-model-plot-skill"
-```
-
-安装完成后，重启 Codex 或开启一个新任务，使其重新加载 Skill。
-
-## 使用方式
-
-安装后直接用自然语言提出数模绘图任务，无须手动运行 `SKILL.md`。例如：
-
-```text
-请使用 math-model-plot-skill，根据 q1.py 的模型结果绘制轨迹图，同时输出 PDF 和 300 dpi PNG。
-```
-
-```text
-读取 data.xlsx 的 Results 工作表，绘制参数敏感性热力图，标明数据来源、坐标单位和关键结论。
-```
-
-```text
-检查当前项目的虚拟环境和字体，然后把现有 matplotlib 图改成适合数学建模论文的中英文规范格式。
-```
-
-也可以不写出 Skill 名称。请求中包含“数模画图”“竞赛出图”“matplotlib”“可视化”“Excel 画图”等场景时，客户端可根据 Skill 描述自动调用它。
-
-## 更新
-
-先更新本地仓库：
-
-```bash
-cd math-model-plot-skill
-git pull
-```
-
-然后重新执行对应平台的复制命令，覆盖已安装版本即可。
-
-## 核心输出规范
-
-- 优先输出 `.pdf`，并同时输出 `.png`
-- PNG 建议使用 `dpi >= 300`
-- 输出到绘图脚本或图源文件所在目录
-- 文件名使用连字符 `-`，不使用下划线 `_`
-- 图名示例：`q1-trajectory-result.pdf`、`q1-trajectory-result.png`
-- 坐标轴必须带单位或明确标记为无量纲
-- 图中公式使用 `r"$...$"` 形式的 LaTeX 字符串
-
-完整规则请查看对应工具目录内的 `SKILL.md`。
+| | |
+| --- | --- |
+| [![带积分公式的中心、表面与平均含水率时序图](demo/q3-moisture-average-mathtext.png)](demo/q3-moisture-average-mathtext.png) | [![含归一化半径公式的三个时刻的含水率径向剖面](demo/q3-moisture-profiles-mathtext.png)](demo/q3-moisture-profiles-mathtext.png) |
+| 2026 A 题第 3 问 · 截面平均含水率。[PDF](demo/q3-moisture-average-mathtext.pdf) | 2026 A 题第 3 问 · 6、24、48 小时的归一化径向剖面。[PDF](demo/q3-moisture-profiles-mathtext.pdf) |
+| [![中心、表面和平均水分浓度随时间变化的曲线](demo/moisture-time-curves.png)](demo/moisture-time-curves.png) | [![收缩过程中多个时刻的截面水分浓度分布](demo/q4-moisture-cross-sections.png)](demo/q4-moisture-cross-sections.png) |
+| 2026 A 题第 4 问 · 中心、表面与平均水分浓度的时序曲线 | 2026 A 题第 4 问 · 收缩过程中的截面水分浓度分布 |
+| [![温度随半径和时间变化的三维曲面](demo/temperature-surface.png)](demo/temperature-surface.png) | [![三个时刻的板凳龙调头轨迹与构型](demo/bench-dragon-turning.png)](demo/bench-dragon-turning.png) |
+| 2026 A 题第 1 问 · 温度随半径和时间变化的三维曲面 | 2024 A 题第 4 问 · 板凳龙调头过程中的三个时刻 |
+| [![分块拟合热力图与叠加坡向箭头的局部坡度图](demo/seabed-slope-field.png)](demo/seabed-slope-field.png) | [![带角度、下标和阈值公式的测线偏角扫描图](demo/survey-angle-scan.png)](demo/survey-angle-scan.png) |
+| 2023 B 题第 4 问 · 海床分块拟合、局部坡度与坡向 | 2023 B 题第 3 问 · 测线偏角与总测线长度扫描 |
