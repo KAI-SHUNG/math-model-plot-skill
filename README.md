@@ -2,7 +2,7 @@
 
 用于数学建模竞赛和科研论文的 Python 绘图技能。仓库根目录的 [SKILL.md](SKILL.md) 是唯一技能源文件，遵循 [Agent Skills 开放标准](https://agentskills.io/specification)。
 
-技能覆盖模型输出、CSV 和 Excel 的数据追溯，中英文字体回退，MathText 数学标注，以及 PDF 和高分辨率 PNG 的导出与检查。绘图时复用项目的 Python 环境，按任务检查 Matplotlib、NumPy、SciPy、openpyxl 等依赖。
+技能可根据模型输出、CSV 或 Excel 的数据结构和分析目标自动选择图型，并检查图例遮挡、轴标签、色条和三维视角。支持中英文字体回退、MathText 数学标注，以及 PDF 和高分辨率 PNG 导出。
 
 ## 安装
 
@@ -59,3 +59,9 @@ npx skills add KAI-SHUNG/math-model-plot-skill -g --all
 | 2026 A 题第 1 问 · 温度随半径和时间变化的三维曲面 | 2024 A 题第 4 问 · 板凳龙调头过程中的三个时刻 |
 | [![分块拟合热力图与叠加坡向箭头的局部坡度图](demo/seabed-slope-field.png)](demo/seabed-slope-field.png) | [![带角度、下标和阈值公式的测线偏角扫描图](demo/survey-angle-scan.png)](demo/survey-angle-scan.png) |
 | 2023 B 题第 4 问 · 海床分块拟合、局部坡度与坡向 | 2023 B 题第 3 问 · 测线偏角与总测线长度扫描 |
+| [![半径和时间对应的含水率热力图](demo/moisture-heatmap.png)](demo/moisture-heatmap.png) | [![带模型采样点和分段线性插值的平均含水率折线图](demo/moisture-linear-interpolation.png)](demo/moisture-linear-interpolation.png) |
+| 2026 A 题第 3 问 · 含水率时空热力图 | 2026 A 题第 3 问 · 平均含水率分段线性插值 |
+| [![中心与表面含水率的配对散点图](demo/moisture-paired-scatter.png)](demo/moisture-paired-scatter.png) | [![使用等比例坐标的圆截面几何示意图](demo/circular-cross-section-geometry.png)](demo/circular-cross-section-geometry.png) |
+| 2026 A 题第 3 问 · 中心与表面含水率散点图 | 2026 A 题第 3 问 · 圆截面几何示意图 |
+| [![海床水深等值线图](demo/seabed-depth-contours.png)](demo/seabed-depth-contours.png) | [![标明垂向夸张比例的海床三维深度图](demo/seabed-depth-surface.png)](demo/seabed-depth-surface.png) |
+| 2023 B 题第 4 问 · 海床深度等值线图 | 2023 B 题第 4 问 · 海床三维深度图 |
