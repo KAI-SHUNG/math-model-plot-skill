@@ -15,7 +15,8 @@ description: >-
 ## 运行环境
 
 - 使用当前宿主提供的文件读取、代码执行和文件写入能力。优先复用项目配置的 Python 解释器或已有 notebook kernel。按需检查 `.venv`、Conda、uv 或当前 Python 环境，可直接调用解释器。
-- 在实际运行绘图代码的环境里检查任务所需依赖。通常使用 Matplotlib，涉及数组运算、科学计算或 Excel 时再按需使用 NumPy、SciPy 或 openpyxl。缺包时按项目的依赖管理方式和宿主权限处理。
+- 默认使用 Matplotlib。绘图前先确认 Python 可运行，再用同一解释器或 notebook kernel 检查 `import matplotlib` 是否成功。缺少 Python 或 Matplotlib 时，明确告诉用户缺少哪一项，并询问是否允许安装，以及希望安装到哪个路径或环境。缺少 Python 时，说明 Matplotlib 尚无法检查。获得用户许可并确认安装位置后再安装，然后在目标环境中重新检查。
+- 涉及数组运算、科学计算或 Excel 时，按需检查 NumPy、SciPy 或 openpyxl。按项目的依赖管理方式和宿主权限处理这类依赖。
 - 无法执行代码时，交付可运行的完整绘图脚本，写明输入、必要依赖和预期输出，并说明哪些图尚未生成或验证。真实输入缺失时，在脚本中明确预期的数据结构。
 
 ## 数据来源
